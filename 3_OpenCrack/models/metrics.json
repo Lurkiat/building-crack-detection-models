@@ -1,0 +1,34 @@
+{
+  "dataset": "Ultralytics crack-seg",
+  "measured_with": "scripts/evaluate.py, probability above 0.5, all crack pixels of a split together",
+  "test": {
+    "images": 112,
+    "pixel_iou": 0.5329,
+    "pixel_precision": 0.7957,
+    "pixel_recall": 0.6174,
+    "mean_image_iou": 0.5523,
+    "crack_images_with_no_detection": 1
+  },
+  "val": {
+    "images": 200,
+    "pixel_iou": 0.5452,
+    "pixel_precision": 0.8274,
+    "pixel_recall": 0.6152,
+    "mean_image_iou": 0.5642,
+    "crack_images_with_no_detection": 1
+  },
+  "test_with_fine": {
+    "images": 112,
+    "pixel_iou": 0.5366,
+    "pixel_precision": 0.7973,
+    "pixel_recall": 0.6214,
+    "mean_image_iou": 0.5568,
+    "crack_images_with_no_detection": 1
+  },
+  "confidence_check": {
+    "marks_at_least_0.9": 269,
+    "on_a_labelled_crack": 0.978,
+    "marks_below_0.9": 259,
+    "on_a_labelled_crack_below_0.9": 0.479
+  }
+}

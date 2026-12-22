@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*/results/
+*/runs/
+# Input photos stay on your own computer
+*/put_images_here/*
+!*/put_images_here/.gitkeep

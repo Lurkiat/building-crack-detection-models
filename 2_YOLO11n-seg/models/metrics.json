@@ -1,0 +1,42 @@
+{
+  "dataset": "Ultralytics crack-seg",
+  "iou_confidence": 0.25,
+  "val": {
+    "split": "val",
+    "images": 200,
+    "box": {
+      "precision": 0.7941,
+      "recall": 0.7189,
+      "mAP50": 0.7339,
+      "mAP50_95": 0.5149
+    },
+    "mask": {
+      "precision": 0.7345,
+      "recall": 0.6554,
+      "mAP50": 0.6189,
+      "mAP50_95": 0.1952
+    },
+    "pixel_iou": 0.6022,
+    "mean_image_iou": 0.6038,
+    "crack_images_with_no_detection": 1
+  },
+  "test": {
+    "split": "test",
+    "images": 112,
+    "box": {
+      "precision": 0.7437,
+      "recall": 0.6284,
+      "mAP50": 0.6258,
+      "mAP50_95": 0.4067
+    },
+    "mask": {
+      "precision": 0.6779,
+      "recall": 0.5676,
+      "mAP50": 0.4894,
+      "mAP50_95": 0.168
+    },
+    "pixel_iou": 0.5901,
+    "mean_image_iou": 0.5885,
+    "crack_images_with_no_detection": 2
+  }
+}

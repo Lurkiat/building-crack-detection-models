@@ -1,0 +1,5 @@
+# Python 3.11 - 3.13 (64-bit)
+onnxruntime>=1.20
+opencv-python>=4.10
+numpy>=1.26
+pyyaml>=6

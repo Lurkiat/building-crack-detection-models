@@ -1,2 +1,40 @@
-# building-crack-detection-models
-Three ready-to-run models for detecting building cracks in photos: MobileNetV2 (image screening), YOLO11n-seg and OpenCrack (crack segmentation).
+# โมเดลตรวจรอยร้าวอาคารจากภาพถ่าย
+
+โมเดลสำหรับตรวจรอยร้าวบนผนังและผิวคอนกรีตของอาคาร ใช้ในโครงงาน
+"การออกแบบและเสริมกำลังอาคารเก่าด้วยเทคโนโลยี 3D Point Cloud"
+
+| โมเดล | หน้าที่ | ผลทดสอบ | เอกสาร |
+|---|---|---|---|
+| [1. MobileNetV2](1_MobileNetV2/) | คัดกรองว่าภาพมีรอยร้าวหรือไม่ | ความแม่นยำ 91.9% จาก 1,905 ภาพ (เฉพาะภาพผนัง 87.1%) | [PDF](1_MobileNetV2/docs/Model_Description_TH.pdf) · [วิธีใช้](1_MobileNetV2/README_TH.txt) |
+| [2. YOLO11n-seg](2_YOLO11n-seg/) | ระบายตำแหน่งรอยร้าว วัดความยาวและความกว้าง | IoU 0.59, mask mAP50 0.49 จาก 112 ภาพ | [PDF](2_YOLO11n-seg/docs/Model_Description_TH.pdf) · [วิธีใช้](2_YOLO11n-seg/README_TH.txt) |
+| [3. OpenCrack](3_OpenCrack/) | ระบายตำแหน่งรอยร้าว วัดความยาวและความกว้าง ใช้เทียบกับ YOLO11n-seg | IoU 0.53 จาก 112 ภาพ | [PDF](3_OpenCrack/docs/Model_Description_TH.pdf) · [วิธีใช้](3_OpenCrack/README_TH.txt) |
+
+โมเดล 2 และ 3 ทดสอบด้วยภาพชุดเดียวกัน (crack-seg 112 ภาพ) จึงเทียบ IoU กันได้ ส่วนโมเดล 1 เป็นงานคนละแบบและใช้ภาพคนละชุด
+จึงเทียบกับอีกสองตัวโดยตรงไม่ได้
+
+โมเดล 1 และ 2 เทรนในโครงงานนี้ ส่วนโมเดล 3 เทรนโดย V. A. Fadeev ผู้พัฒนา [OpenCrack](https://github.com/fadeevla/OpenCrack)
+โครงงานนี้แปลงไฟล์เป็น ONNX วัดผลซ้ำ และเขียนสคริปต์สำหรับใช้งาน
+
+## วิธีใช้บน Windows
+
+1. ติดตั้ง Python 3.11 ถึง 3.13 แบบ 64-bit (รุ่น 3.14 ขึ้นไปใช้ไม่ได้)
+2. ดาวน์โหลดไฟล์ zip ของโมเดลจากหน้า [Releases](../../releases) แล้วแตกไฟล์ไว้ในตำแหน่งสั้น เช่น `C:\crack_test`
+3. ใส่ภาพในโฟลเดอร์ `put_images_here`
+4. ดับเบิลคลิก `start_here.bat` ครั้งแรกจะติดตั้งไลบรารีและต้องใช้อินเทอร์เน็ต เมื่อเสร็จแล้วโฟลเดอร์ผลลัพธ์จะเปิดขึ้นเอง
+
+## ข้อจำกัด
+
+**ใช้คัดกรองเบื้องต้นเท่านั้น ไม่แทนการตรวจโดยวิศวกร** ผลว่า "ไม่พบรอยร้าว" ไม่ได้ยืนยันว่าอาคารปลอดภัย
+โมเดลอาจทำเครื่องหมายผิดที่กรอบหน้าต่าง ราวกันตก สายไฟ
+หรือเงา และอาจพลาดรอยร้าวบางจุด
+
+## สิทธิ์การใช้งาน
+
+แต่ละส่วนใช้เงื่อนไขต่างกัน จึงไม่มีสัญญาอนุญาตเดียวสำหรับทั้ง repo
+
+| ส่วน | เงื่อนไข |
+|---|---|
+| YOLO11n-seg เทรนต่อจากโมเดลของ [Ultralytics](https://github.com/ultralytics/ultralytics) | [AGPL-3.0](2_YOLO11n-seg/docs/LICENSE_AGPL-3.0.txt) งานที่นำไปเผยแพร่หรือให้บริการต่อต้องเปิดเผยซอร์สโค้ดตามเงื่อนไข |
+| OpenCrack | [CC BY 4.0](3_OpenCrack/docs/LICENSE_CC-BY-4.0.txt) ต้องให้เครดิตผู้พัฒนา |
+| SegFormer-B0 ใน `1_MobileNetV2/models/scene_objects/` | [NVIDIA](1_MobileNetV2/models/scene_objects/LICENSE.txt) ใช้เพื่อการวิจัยหรือประเมินผลเท่านั้น **ห้ามใช้เชิงพาณิชย์** |
+| ชุดข้อมูลที่ใช้เทรน MobileNetV2 ([SDNET2018](https://doi.org/10.15142/T3TD19) และ [Concrete Crack Images](https://doi.org/10.17632/5y9wdsg2zt.2)) | CC BY 4.0 |
