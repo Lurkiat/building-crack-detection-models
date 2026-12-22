@@ -126,8 +126,8 @@ mask = probability > 0.5
 
 ## Training (by the OpenCrack author)
 
-- Data: 40,823 training and 8,708 validation images from 24 public sources (roads, concrete, masonry, facades,
-  bridges), counted from the author's split file. SDNET2018 and CCIC add crack-free images.
+- Data: 40,823 training and 8,708 validation images, counted from the author's split file. The author combined
+  32 public datasets (roads, concrete, masonry, facades, bridges). SDNET2018 and CCIC add crack-free images.
 - nnU-Net v2 from random weights, about 500 epochs, 256 px tiles, batch 49, one fold.
 - The author's page says about 92.5 M parameters. Counting each weight in the released file once gives 33.5 M.
 
