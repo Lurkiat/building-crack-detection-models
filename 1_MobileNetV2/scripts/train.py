@@ -10,7 +10,9 @@ Expected data layout (any images, any size):
   DATA_DIR/not_cracked/*.jpg
 
 Usage:
-  python scripts/train.py --data DATA_DIR --out models/crack_mobilenetv2.keras
+  python scripts/train.py --data DATA_DIR --out models/crack_mobilenetv2_new.keras
+
+The default --out is a new file, so the supplied model and its metrics.json are not overwritten.
 """
 import argparse
 import json
@@ -93,7 +95,7 @@ def build_head(dim):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
-    ap.add_argument("--out", default="models/crack_mobilenetv2.keras")
+    ap.add_argument("--out", default="models/crack_mobilenetv2_new.keras")
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--finetune-epochs", type=int, default=12,
                     help="epochs of fine-tuning the top of MobileNetV2 (0 = skip)")
@@ -176,7 +178,7 @@ def main():
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     model.save(out)
-    (out.parent / "metrics.json").write_text(json.dumps(metrics, indent=2))
+    out.with_suffix(".metrics.json").write_text(json.dumps(metrics, indent=2))
     print("saved", out)
 
 

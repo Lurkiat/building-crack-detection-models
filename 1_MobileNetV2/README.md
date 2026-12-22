@@ -33,7 +33,7 @@ Documents in Thai: `docs/Model_Description_TH.pdf` (model details), `README_TH.t
 | `scripts/predict.py` | Prediction |
 | `scripts/scene_objects.py` | Finds people, plants, sky, vehicles, signs and menus in large images |
 | `scripts/crack_model.py` | Helpers: `load_model`, `predict_image`, `scan_tiles` |
-| `scripts/train.py` | Train from ImageNet weights |
+| `scripts/train.py` | Train from ImageNet weights; saves `models/crack_mobilenetv2_new.keras`, the supplied model is kept |
 | `scripts/finetune.py` | Continue training from this model |
 | `scripts/evaluate.py` | Measure on labelled images |
 
