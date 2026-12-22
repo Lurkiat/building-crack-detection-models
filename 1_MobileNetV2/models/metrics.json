@@ -1,0 +1,41 @@
+{
+  "test_images": 1905,
+  "accuracy": 0.9192,
+  "crack_precision": 0.9504,
+  "crack_recall": 0.8877,
+  "crack_f1": 0.918,
+  "confusion_matrix": {
+    "TP": 862,
+    "FN": 109,
+    "FP": 45,
+    "TN": 889
+  },
+  "by_source": {
+    "concrete": {
+      "test_images": 747,
+      "accuracy": 0.9946,
+      "crack_precision": 0.9897,
+      "crack_recall": 1.0,
+      "crack_f1": 0.9948,
+      "confusion_matrix": {
+        "TP": 386,
+        "FN": 0,
+        "FP": 4,
+        "TN": 357
+      }
+    },
+    "wall": {
+      "test_images": 1158,
+      "accuracy": 0.8705,
+      "crack_precision": 0.9207,
+      "crack_recall": 0.8137,
+      "crack_f1": 0.8639,
+      "confusion_matrix": {
+        "TP": 476,
+        "FN": 109,
+        "FP": 41,
+        "TN": 532
+      }
+    }
+  }
+}

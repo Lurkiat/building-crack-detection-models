@@ -1,0 +1,5 @@
+# Only needed for scripts/finetune.py
+-r requirements.txt
+torch>=2.5
+dynamic-network-architectures>=0.4
+onnx>=1.17
